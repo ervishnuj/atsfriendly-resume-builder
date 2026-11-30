@@ -677,9 +677,9 @@ export const getPartnerInvoice = createServerFn({ method: "GET" })
       await requireAdmin(context.userId);
     }
 
-    // Read through the caller's client so the admin-only settings policy is
-    // never bypassed. Partners still receive their invoice with safe defaults.
-    const { data: tax } = await context.supabase
+    // Seller details are part of an authorized invoice. Read only the fields
+    // printed on it after ownership/admin verification; never expose GSTIN.
+    const { data: tax } = await supabaseAdmin
       .from("business_tax_settings")
       .select("business_name, business_contact, business_address, gst_registered")
       .eq("id", true)

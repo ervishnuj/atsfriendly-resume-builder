@@ -92,7 +92,14 @@ beforeEach(() => {
     partner_packages: [{ id: "package", name: "Trial", credits: 30, price_inr: 750, active: true }],
     partner_package_prices: partners.map((p, i) => ({ partner_id: p.id, package_id: "package", price_inr: 700 + i * 10 })),
     partner_settings: [{ id: true }],
-    business_tax_settings: [{ id: true }],
+    business_tax_settings: [{
+      id: true,
+      business_name: "Resume Rocket Seller",
+      business_contact: "billing@example.com",
+      business_address: "12 Market Street, Bengaluru",
+      gst_registered: false,
+      gstin: "PRIVATE-GSTIN-MUST-NOT-LEAK",
+    }],
   };
   state.rpc.mockImplementation(async (_name: string, args: { _partner_id: string }) => ({ data: { balance: args._partner_id === "A" ? 17 : 28, used: 2, limit: 30 }, error: null }));
 });
@@ -117,11 +124,17 @@ describe("partner read handler authorization", () => {
       expect((await call(getMyPartnerPackages, `user-${partnerId}`))[0].priceInr).toBe(partnerId === "A" ? 700 : 710);
       expect((await call(getPartnerInvoice, `user-${partnerId}`, `invoice-${partnerId}`)).partnerId).toBe(partnerId);
     });
-    it(`active partner ${partnerId} cannot bypass admin-only business settings`, async () => {
+    it(`active partner ${partnerId} receives only the seller details printed on their own invoice`, async () => {
       const invoice = await call(getPartnerInvoice, `user-${partnerId}`, `invoice-${partnerId}`);
-      expect(invoice.business).toEqual({ name: "TheResumeRocket", contact: "", address: "", gstRegistered: false });
-      expect(state.reads.some(r => r.table === "business_tax_settings")).toBe(false);
-      expect(state.userReads).toContain("business_tax_settings");
+      expect(invoice.business).toEqual({
+        name: "Resume Rocket Seller",
+        contact: "billing@example.com",
+        address: "12 Market Street, Bengaluru",
+        gstRegistered: false,
+      });
+      expect(invoice.business).not.toHaveProperty("gstin");
+      expect(state.reads.some(r => r.table === "business_tax_settings")).toBe(true);
+      expect(state.userReads).not.toContain("business_tax_settings");
     });
     it(`active partner ${partnerId} cannot open another partner's invoice by ID`, async () => {
       await expect(call(getPartnerInvoice, `user-${partnerId}`, `invoice-${partnerId === "A" ? "B" : "A"}`)).rejects.toThrow("Forbidden");
