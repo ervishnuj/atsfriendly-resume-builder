@@ -92,6 +92,13 @@
       "when": 1795843546621,
       "tag": "0012_prevent_admin_self_payment_approval",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796090624812,
+      "tag": "0013_prevent_administrator_self_grants",
+      "breakpoints": true
     }
   ]
 }

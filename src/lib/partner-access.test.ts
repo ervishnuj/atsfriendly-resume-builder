@@ -9,7 +9,10 @@ const state = vi.hoisted(() => ({
   rpc: vi.fn(),
   requireAdmin: vi.fn(),
   activatePaymentSubscription: vi.fn(),
+  download: vi.fn(),
+  setResponseHeader: vi.fn(),
 }));
+vi.mock("@tanstack/react-start/server", () => ({ setResponseHeader: state.setResponseHeader }));
 vi.mock("@tanstack/react-start", () => ({
   createServerFn: () => {
     const builder = {
@@ -28,6 +31,7 @@ vi.mock("./billing.server", () => ({
 vi.mock("@/integrations/supabase/client.server", () => ({
   supabaseAdmin: {
     rpc: state.rpc,
+    storage: { from: () => ({ download: state.download }) },
     from: (table: string) => {
       const filters: Array<[string, unknown]> = [];
       const read = { table, filters };
@@ -46,8 +50,9 @@ vi.mock("@/integrations/supabase/client.server", () => ({
     },
   },
 }));
-import { adminUpdatePayment } from "./billing.functions";
+import { adminUpdatePayment, getUpiConfig } from "./billing.functions";
 import { getMyPartnerDashboard, getMyPartnerInvoices, getMyPartnerPackages, getPartnerInvoice } from "./partners.functions";
+import { getPartnerForUser } from "./partners.server";
 
 const userClient = {
   from: (table: string) => {
@@ -78,6 +83,8 @@ beforeEach(() => {
   state.requireAdmin.mockReset();
   state.requireAdmin.mockRejectedValue(new Error("Forbidden"));
   state.activatePaymentSubscription.mockReset();
+  state.download.mockReset();
+  state.setResponseHeader.mockReset();
   const partners = [
     { id: "A", user_id: "user-A", status: "active", business_name: "Partner A", daily_credit_limit: 30 },
     { id: "B", user_id: "user-B", status: "active", business_name: "Partner B", daily_credit_limit: 30 },
@@ -145,13 +152,13 @@ describe("partner read handler authorization", () => {
       const result = await call(getMyPartnerDashboard, userId);
       expect(result).toMatchObject({ linked: false });
       expect(result.wallet).toBeUndefined();
-      expect(state.reads.every(r => r.table === "partners")).toBe(true);
+      expect(state.reads.every(r => ["partners", "user_roles"].includes(r.table))).toBe(true);
       expect(state.rpc).not.toHaveBeenCalled();
     });
     it(`${userId} cannot list invoices or special prices`, async () => {
       await expect(call(getMyPartnerInvoices, userId)).rejects.toBeInstanceOf(Response);
       await expect(call(getMyPartnerPackages, userId)).rejects.toBeInstanceOf(Response);
-      expect(state.reads.every(r => r.table === "partners")).toBe(true);
+      expect(state.reads.every(r => ["partners", "user_roles"].includes(r.table))).toBe(true);
     });
     it(`${userId} cannot open any partner invoice`, async () => {
       for (const id of ["invoice-A", "invoice-B", "invoice-S"]) {
@@ -160,6 +167,57 @@ describe("partner read handler authorization", () => {
       expect(state.reads.some(r => r.table === "business_tax_settings")).toBe(false);
     });
   }
+});
+
+describe("administrator partner spending boundaries", () => {
+  beforeEach(() => {
+    state.rows.user_roles = [{ id: "role-admin", user_id: "user-A", role: "admin" }];
+  });
+  it("an already linked administrator cannot resolve a partner account", async () => {
+    await expect(getPartnerForUser("user-A", null)).resolves.toBeNull();
+    expect(state.reads.some(r => r.table === "partners")).toBe(false);
+  });
+  it("an administrator cannot buy their own zero negotiated price", async () => {
+    state.rows.partner_package_prices = [{ partner_id: "A", package_id: "package", price_inr: 0 }];
+    await expect(call(getMyPartnerPackages, "user-A")).rejects.toBeInstanceOf(Response);
+    expect(state.reads.some(r => r.table === "partner_package_prices")).toBe(false);
+  });
+  it("an administrator cannot use a self-created free credit package", async () => {
+    state.rows.partner_packages = [{ id: "package", name: "Free", credits: 100000, price_inr: 0, active: true }];
+    await expect(call(getMyPartnerPackages, "user-A")).rejects.toBeInstanceOf(Response);
+    expect(state.reads.some(r => r.table === "partner_packages")).toBe(false);
+  });
+});
+
+describe("payment QR access", () => {
+  function readQr(activeInitially: boolean, activeAfterDownload: boolean) {
+    let reads = 0;
+    const client = { from: () => {
+      const query = {
+        select: () => query,
+        eq: () => query,
+        maybeSingle: async () => ({ data: ++reads === 1
+          ? activeInitially ? { upi_id: "seller@upi", display_name: "Seller", instructions: null, qr_image_path: "qr/current.png", active: true } : null
+          : activeAfterDownload ? { upi_id: "seller@upi" } : null }),
+      };
+      return query;
+    } };
+    return (getUpiConfig as unknown as (input: { context: { userId: string; supabase: typeof client } }) => Promise<any>)({ context: { userId: "user-A", supabase: client } });
+  }
+  it("returns inline image bytes instead of a reusable storage link", async () => {
+    state.download.mockResolvedValue({ data: new Blob([new Uint8Array([1, 2, 3])], { type: "image/png" }), error: null });
+    expect((await readQr(true, true)).qrUrl).toBe("data:image/png;base64,AQID");
+    expect(state.download).toHaveBeenCalledWith("qr/current.png");
+    expect(state.setResponseHeader).toHaveBeenCalledWith("Cache-Control", "private, no-store");
+  });
+  it("does not fetch an inactive configuration's image", async () => {
+    expect(await readQr(false, false)).toBeNull();
+    expect(state.download).not.toHaveBeenCalled();
+  });
+  it("discards an image retired while it was being downloaded", async () => {
+    state.download.mockResolvedValue({ data: new Blob(["image"], { type: "image/png" }), error: null });
+    expect(await readQr(true, false)).toBeNull();
+  });
 });
 
 describe("payment review authorization", () => {

@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { toPaymentGateStatus, type PaymentGateStatus } from "./billing-shared";
+import { setResponseHeader } from "@tanstack/react-start/server";
 
 export type Plan = {
   id: string;
@@ -219,6 +220,7 @@ export const getPaymentHistory = createServerFn({ method: "GET" })
 export const getUpiConfig = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<UpiConfig> => {
+    setResponseHeader("Cache-Control", "private, no-store");
     const { data } = await context.supabase
       .from("upi_configuration")
       .select("upi_id, display_name, instructions, qr_image_path, active")
@@ -227,12 +229,18 @@ export const getUpiConfig = createServerFn({ method: "GET" })
     if (!data) return null;
     let qrUrl: string | null = null;
     if (data.qr_image_path) {
-      // Bucket reads are admin-only; sign the URL server-side after auth.
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const { data: signed } = await supabaseAdmin.storage
-        .from("upi-qr")
-        .createSignedUrl(data.qr_image_path, 60 * 60);
-      qrUrl = signed?.signedUrl ?? null;
+      // Return image bytes, never a reusable bearer link to private storage.
+      const { readPaymentQr } = await import("./payment-qr.server");
+      qrUrl = await readPaymentQr(data.qr_image_path);
+      // A configuration may have been retired while its image was loading.
+      const { data: current } = await context.supabase
+        .from("upi_configuration")
+        .select("upi_id")
+        .eq("active", true)
+        .eq("qr_image_path", data.qr_image_path)
+        .eq("upi_id", data.upi_id)
+        .maybeSingle();
+      if (!current) return null;
     }
     return {
       upiId: data.upi_id,
@@ -434,10 +442,8 @@ export const adminGetUpiConfig = createServerFn({ method: "GET" })
     if (!data) return null;
     let qrUrl: string | null = null;
     if (data.qr_image_path) {
-      const { data: signed } = await supabaseAdmin.storage
-        .from("upi-qr")
-        .createSignedUrl(data.qr_image_path, 60 * 60);
-      qrUrl = signed?.signedUrl ?? null;
+      const { readPaymentQr } = await import("./payment-qr.server");
+      qrUrl = await readPaymentQr(data.qr_image_path);
     }
     return { ...data, qrUrl };
   });

@@ -1,5 +1,10 @@
 # Project Roadmap
 
+## Selected security fixes (1 December)
+- [x] Prevented administrator self-linking, self-priced partner purchases and self-approved partner credits at the account, policy and verification boundaries; rollback-only database checks passed.
+- [x] Prevented direct administrator self-granted subscriptions; rollback-only insert denial verified.
+- [x] Replaced reusable payment QR links with authenticated, active-configuration image reads; 134 tests passed, signed-in payment QR rendered, and administrator partner dashboard returned no linked account without errors.
+
 ## Google sign-in repair
 - [x] Refreshed the managed sign-in helper and added recoverable failure handling; checked the sole Google entry point and shared registration, homepage and protected-page session paths.
 - [x] Passed 124 automated tests and browser checks for preview popup routing, cancellation, blocked popups and full-page routing; no account credentials or financial records touched.

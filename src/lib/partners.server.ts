@@ -22,6 +22,17 @@ export type PartnerRow = {
  * (emails come from verified auth accounts).
  */
 export async function getPartnerForUser(userId: string, email: string | null): Promise<PartnerRow | null> {
+  // Check before the linked lookup as well as first-time claims: an existing
+  // link must not let administrators spend credits they can price or approve.
+  const { data: adminRow, error: roleError } = await supabaseAdmin
+    .from("user_roles")
+    .select("id")
+    .eq("user_id", userId)
+    .eq("role", "admin")
+    .maybeSingle();
+  if (roleError) throw new Error("Unable to verify partner access.");
+  if (adminRow) return null;
+
   const { data: linked } = await supabaseAdmin
     .from("partners")
     .select("*")
@@ -44,16 +55,8 @@ export async function getPartnerForUser(userId: string, email: string | null): P
     (p) => typeof p.email === "string" && p.email.trim().toLowerCase() === verifiedEmail,
   );
   if (matches.length !== 1) return null;
-  const byEmail = matches[0]!;
-
-  // Administrators can create partner rows, so they must never self-claim one.
-  const { data: adminRow } = await supabaseAdmin
-    .from("user_roles")
-    .select("id")
-    .eq("user_id", userId)
-    .eq("role", "admin")
-    .maybeSingle();
-  if (adminRow) return null;
+  const byEmail = matches[0];
+  if (!byEmail) return null;
 
   const { data: claimed, error } = await supabaseAdmin
     .from("partners")
