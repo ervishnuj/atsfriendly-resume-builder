@@ -21,10 +21,10 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     slug: "ats-resume-format",
-    title: "ATS Resume Format: Layout, Headings and Date Examples",
-    metaTitle: "ATS Resume Format & Date Examples | TheResumeRocket",
+    title: "ATS Resume Format: Examples and Formatting Checklist",
+    metaTitle: "ATS Resume Format: Examples & Checklist | TheResumeRocket",
     description:
-      "Practical ATS resume formatting guidance with section order, readable headings, month/year date examples and selectable PDF or DOCX checks.",
+      "Format an ATS-friendly resume with single-column layouts, clear headings and date examples. Use the checklist, then try our free ATS checker—no sign-up needed.",
     readingMinutes: 6,
     updated: "November 2026",
     intro:
