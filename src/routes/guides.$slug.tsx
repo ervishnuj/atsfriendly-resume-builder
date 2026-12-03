@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-route
 import { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { LandingHeader } from "@/components/landing/LandingHeader";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 import { GUIDES, getGuide, resolveGuideSlug } from "@/lib/guides";
@@ -97,6 +98,49 @@ function GuideNotFound() {
   );
 }
 
+/** Editorial phrases that become contextual internal links. */
+function Linked({ text }: { text: string }) {
+  const parts = text.split(/(free checker|ATS format guide|career-gap guide)/g);
+  return (
+    <>
+      {parts.map((part, index) => {
+        if (part === "free checker") {
+          return (
+            <Link key={index} to="/ats-checker" className="text-primary underline underline-offset-4">
+              free ATS resume checker
+            </Link>
+          );
+        }
+        if (part === "ATS format guide") {
+          return (
+            <Link
+              key={index}
+              to="/guides/$slug"
+              params={{ slug: "ats-resume-format" }}
+              className="text-primary underline underline-offset-4"
+            >
+              ATS format guide
+            </Link>
+          );
+        }
+        if (part === "career-gap guide") {
+          return (
+            <Link
+              key={index}
+              to="/guides/$slug"
+              params={{ slug: "career-gaps-on-a-resume" }}
+              className="text-primary underline underline-offset-4"
+            >
+              career-gap guide
+            </Link>
+          );
+        }
+        return part;
+      })}
+    </>
+  );
+}
+
 function GuidePage() {
   const { guide } = Route.useLoaderData();
   const signedIn = useSignedIn();
@@ -117,6 +161,11 @@ function GuidePage() {
         <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
           {guide.title}
         </h1>
+        {guide.draft && (
+          <Badge variant="warning" className="mt-3 w-fit">
+            Draft — examples are fictional
+          </Badge>
+        )}
         <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
           <Clock className="h-3.5 w-3.5" /> {guide.readingMinutes} min read · Updated {guide.updated}
         </p>
@@ -128,17 +177,13 @@ function GuidePage() {
               <h2 className="text-xl font-semibold tracking-tight">{s.heading}</h2>
               {s.paragraphs?.map((p, i) => (
                 <p key={i} className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {p.split(/(free checker)/g).map((part, index) => part === "free checker"
-                    ? <Link key={index} to="/ats-checker" className="text-primary underline underline-offset-4">free ATS resume checker</Link>
-                    : part)}
+                  <Linked text={p} />
                 </p>
               ))}
               {s.bullets && (
                 <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
                   {s.bullets.map((b, i) => (
-                    <li key={i}>{b.split(/(free checker)/g).map((part, index) => part === "free checker"
-                      ? <Link key={index} to="/ats-checker" className="text-primary underline underline-offset-4">free ATS resume checker</Link>
-                      : part)}</li>
+                    <li key={i}><Linked text={b} /></li>
                   ))}
                 </ul>
               )}

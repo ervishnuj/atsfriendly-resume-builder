@@ -16,6 +16,8 @@ export interface Guide {
   intro: string;
   sections: GuideSection[];
   takeaways: string[];
+  /** Editorial draft marker: shown to readers; drafts stay out of the sitemap. */
+  draft?: boolean;
 }
 
 export const GUIDES: Guide[] = [
@@ -27,6 +29,7 @@ export const GUIDES: Guide[] = [
       "Format an ATS-friendly resume with single-column layouts, clear headings and date examples. Use the checklist, then try our free ATS checker—no sign-up needed.",
     readingMinutes: 10,
     updated: "December 2026 (draft)",
+    draft: true,
     intro:
       "Draft for review: this expanded guide includes fictional demonstration dates, people, organisations and results—not real candidate records. Use a clear reading order, familiar section headings and consistent dates so recruiters and parsing software can understand your resume. These are conservative formatting practices, not a guarantee that every applicant tracking system will parse every file the same way.",
     sections: [
@@ -93,7 +96,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Career gaps, overlapping roles and unknown months",
         paragraphs: [
-          "Keep your real timeline. Do not extend employment dates to cover a gap or call learning a job. If useful, briefly label a career break without sharing personal details you would rather keep private.",
+          "Keep your real timeline. Do not extend employment dates to cover a gap or call learning a job. If useful, briefly label a career break without sharing personal details you would rather keep private. For wording examples, see the career-gap guide.",
           "For unknown months, check offer letters, employment records or your own project notes. If you can verify only the years, use those honestly rather than guessing; the shorter range gives readers less detail. Do not infer exact months or experience duration from it.",
         ],
         bullets: [
@@ -195,6 +198,105 @@ export const GUIDES: Guide[] = [
       "One column, standard headings, consistent dates.",
       "Text-based PDF, common font, plain bullets.",
       "Contact details in the body, never in the page header.",
+    ],
+  },
+  {
+    slug: "career-gaps-on-a-resume",
+    title: "Draft — How to Explain Career Gaps on Your Resume",
+    metaTitle: "How to Explain Career Gaps on a Resume | TheResumeRocket",
+    description:
+      "Explain a career break truthfully with fictional examples for caregiving, personal reasons and time between jobs—without changing your dates.",
+    readingMinutes: 6,
+    updated: "December 2026 (draft)",
+    draft: true,
+    intro:
+      "Draft for review: every date, employer and circumstance below is fictional demonstration content, not a real candidate's record. A career gap does not need a lengthy explanation on your resume. Keep your employment dates accurate, make relevant experience easy to find, and add a brief career-break entry when it helps readers understand your timeline.",
+    sections: [
+      {
+        heading: "Does every gap need an explanation?",
+        paragraphs: [
+          "Not always. A short entry can help when the timeline would otherwise leave a reader guessing, or when the posting asks you to account for the period. There is no universal gap length that obliges you to explain, and employers do not all treat an unexplained period the same way.",
+          "What you control is accuracy and clarity: real dates, a clearly labelled break if you add one, and no invented work to fill the space.",
+        ],
+      },
+      {
+        heading: "Where to put a career-break entry",
+        paragraphs: [
+          "When a break is worth naming, place a clearly labelled entry in chronological position alongside your other entries so the timeline reads continuously. Keep projects and training in their own sections rather than folding them into employment.",
+        ],
+        bullets: [
+          "Label the entry for what it was — career break, or a truthful equivalent you are comfortable defending in an interview.",
+          "Give the months and years you can verify, in the same date style as the rest of the resume.",
+          "One or two short lines is usually enough; the entry explains the period, it does not argue your case.",
+        ],
+      },
+      {
+        heading: "How much personal detail to include",
+        paragraphs: [
+          "Use a broad, truthful description. You do not need to name a diagnosis, a family member or a private circumstance, and a short entry is not an admission of fault.",
+          "If an employer explicitly asks for information about the period, answer what they ask accurately; that is different from volunteering details on the resume itself.",
+        ],
+      },
+      {
+        heading: "Fictional examples for different situations",
+        paragraphs: [
+          "Every date and circumstance below is invented for illustration. Use a version only if it accurately describes your own situation.",
+        ],
+        bullets: [
+          "Caregiving: Career break | Apr 2024 – Jan 2025. Took time away from paid employment for family caregiving responsibilities.",
+          "Personal reasons, with minimal disclosure: Career break | Sep 2023 – Feb 2024. Took a planned break for personal reasons.",
+          "Time between jobs: Career break | Jul 2025 – Nov 2025. Sought a new role following the end of my previous employment.",
+          "A real project completed during a break, listed separately under Projects: Personal project — Library Catalogue App | Aug 2025 – Oct 2025. Built a searchable catalogue using Java and SQL. Include it only if you actually built it.",
+        ],
+      },
+      {
+        heading: "What not to write",
+        bullets: [
+          "Invented consulting, freelance clients or an employer to cover the period.",
+          "Employment dates extended to close a gap, or a course presented as a job.",
+          "Achievements, certifications or metrics you cannot support with evidence.",
+          "An apologetic paragraph about the break; a factual entry is clearer and easier to discuss.",
+        ],
+      },
+      {
+        heading: "Keep your application consistent",
+        paragraphs: [
+          "Check that the resume, the application form and anything you would say in an interview describe the same timeline. Follow any date or employment-history instructions the employer gives, and correct an honest mistake rather than quietly rewording it later.",
+        ],
+      },
+      {
+        heading: "Before-you-submit checklist",
+        bullets: [
+          "Dates match your records and no employment period has been extended.",
+          "The explanation is brief, truthful and comfortable for you to share.",
+          "Learning, projects and employment are labelled separately.",
+          "Claims about skills or achievements have supporting evidence.",
+          "Your resume and application tell the same timeline.",
+        ],
+      },
+      {
+        heading: "FAQ: how long does a gap need to be before I mention it?",
+        paragraphs: [
+          "There is no agreed threshold. Mention a period when the timeline is unclear without it, when the posting asks, or when you have relevant learning or a project from that time worth showing. Short breaks often need no entry at all.",
+        ],
+      },
+      {
+        heading: "FAQ: can I describe a break as freelance work?",
+        paragraphs: [
+          "Only if the work was real. A freelance or consulting entry needs an actual client or deliverable, the dates it happened and a description you can explain. Otherwise label the period as a break and list any genuine project separately.",
+        ],
+      },
+      {
+        heading: "FAQ: will the checker tell me whether my gap is acceptable?",
+        paragraphs: [
+          "No. The free checker reviews formatting and how well your resume matches a job description; it does not judge whether an employer will accept a career break. Read the ATS format guide for readable dates and layout, then run your own resume and the posting through the checker.",
+        ],
+      },
+    ],
+    takeaways: [
+      "Keep dates truthful; a brief labelled break can clarify the timeline.",
+      "Disclose only what you are comfortable sharing, in a broad and truthful way.",
+      "List learning and projects in their own sections, never as employment.",
     ],
   },
   {

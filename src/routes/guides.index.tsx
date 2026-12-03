@@ -90,6 +90,11 @@ function GuidesIndex() {
         <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {GUIDES.map((g) => (
             <Card key={g.slug} className="flex flex-col p-5">
+              {g.draft && (
+                <Badge variant="warning" className="mb-2 w-fit">
+                  Draft
+                </Badge>
+              )}
               <h3 className="text-base font-semibold leading-snug">
                 <Link to="/guides/$slug" params={{ slug: g.slug }} className="hover:underline">
                   {g.title}
