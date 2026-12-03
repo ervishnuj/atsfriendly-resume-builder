@@ -21,14 +21,14 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     slug: "ats-resume-format",
-    title: "ATS Resume Format: Examples and Formatting Checklist",
+    title: "Draft — ATS Resume Format: Examples and Formatting Checklist",
     metaTitle: "ATS Resume Format: Examples & Checklist | TheResumeRocket",
     description:
       "Format an ATS-friendly resume with single-column layouts, clear headings and date examples. Use the checklist, then try our free ATS checker—no sign-up needed.",
-    readingMinutes: 6,
-    updated: "November 2026",
+    readingMinutes: 10,
+    updated: "December 2026 (draft)",
     intro:
-      "Use a clear reading order, familiar section headings and consistent dates so recruiters and parsing software can understand your resume. These are conservative formatting practices, not a guarantee that every applicant tracking system will parse every file the same way.",
+      "Draft for review: this expanded guide includes fictional demonstration dates, people, organisations and results—not real candidate records. Use a clear reading order, familiar section headings and consistent dates so recruiters and parsing software can understand your resume. These are conservative formatting practices, not a guarantee that every applicant tracking system will parse every file the same way.",
     sections: [
       {
         heading: "Use a single-column layout",
@@ -55,8 +55,9 @@ export const GUIDES: Guide[] = [
       {
         heading: "ATS-friendly date format for your resume",
         paragraphs: [
+          "Quick answer: use a consistent month-and-year range, such as Mar 2023 – Nov 2025. Write Present only for work you still do, and place each date beside the role it describes. All dates in this draft are fictional demonstration examples; replace them with dates you can verify.",
           "Clear date ranges help readers understand when you held a role. Inconsistent or ambiguous dates can create interpretation errors; the effect depends on the employer and its software.",
-          "A readable ATS-friendly date format is a short month name plus a four-digit year, such as \"Mar 2023 – Present\". A numeric \"03/2023 – Present\" is another understandable choice. Choose one format and use it for every role, degree and certification.",
+          "A short month name plus a four-digit year, such as Mar 2023 – Nov 2025, is compact and readable. A numeric range such as 03/2023 – 11/2025 is another understandable choice. Choose one style for comparable entries; an education entry may need only a graduation year, and a certification may need an issue date rather than a range.",
         ],
         bullets: [
           "Good: \"Mar 2023 – Present\", \"Jun 2020 – Feb 2023\", \"03/2023 – 11/2024\".",
@@ -67,9 +68,96 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
+        heading: "Employment and internship dates: fictional examples",
+        paragraphs: [
+          "Keep the title, employer and dates together in the document body. Put them on one line or place the dates immediately below the entry. These are separate fictional examples, not one candidate's employment history.",
+        ],
+        bullets: [
+          "Completed role: Software Engineer — Example Systems, Bengaluru | Mar 2023 – Nov 2025.",
+          "Current role: Support Analyst — Example Services, Pune | Jan 2026 – Present. Use Present only if you still hold the role when applying.",
+          "Internship: Software Engineering Intern — Example Labs, Hyderabad | Jun 2024 – Aug 2024. Keep the internship label; do not present it as a permanent role.",
+        ],
+      },
+      {
+        heading: "Education, project and certification dates: fictional examples",
+        paragraphs: [
+          "Use dates that describe the evidence accurately. A graduation year can be sufficient; expected graduation must be labelled as expected. Keep personal projects and training separate from employment.",
+        ],
+        bullets: [
+          "Completed degree: B.Tech, Computer Science — Example Institute | Graduated May 2024. A shorter version is Graduated 2024.",
+          "Ongoing degree: B.Tech, Computer Science — Example Institute | Expected May 2027. Do not imply the qualification has already been awarded.",
+          "Personal project: Library Catalogue App | Sep 2024 – Nov 2024. Use the period you actually worked on it, not an invented employment period.",
+          "Certification: Example Cloud Fundamentals — Example Training Provider | Issued Oct 2025; expires Oct 2027. Include an expiry date only if the credential has one, and verify its current status.",
+        ],
+      },
+      {
+        heading: "Career gaps, overlapping roles and unknown months",
+        paragraphs: [
+          "Keep your real timeline. Do not extend employment dates to cover a gap or call learning a job. If useful, briefly label a career break without sharing personal details you would rather keep private.",
+          "For unknown months, check offer letters, employment records or your own project notes. If you can verify only the years, use those honestly rather than guessing; the shorter range gives readers less detail. Do not infer exact months or experience duration from it.",
+        ],
+        bullets: [
+          "Fictional career-break example: Career break | Dec 2024 – Jun 2025. Add a short description only if accurate and relevant; no invented training or achievements.",
+          "Fictional overlap: Part-time Tutor — Example Learning Centre | Jan 2024 – Jun 2024; Research Intern — Example Institute | Apr 2024 – Jul 2024. Keep both real ranges and label part-time or internship work accurately.",
+          "Fictional year-only example: Assistant — Example Office | 2021 – 2022. Use a year-only range only when that is the detail you can support, not to disguise a gap.",
+        ],
+      },
+      {
+        heading: "Before-and-after date fixes: fictional demonstrations",
+        paragraphs: [
+          "These fictional rewrites assume the precise dates have been verified. Formatting is not permission to add detail you do not know.",
+        ],
+        bullets: [
+          "Before: Spring ’22. After: Mar 2022 – May 2022, but only if records support those exact months.",
+          "Before: 3.23 – 11.25. After: Mar 2023 – Nov 2025, replacing abbreviated years with a clear four-digit year.",
+          "Before: 2026 – now. After: Jan 2026 – Present, only if January is verified and the role is still current.",
+          "Before: a date floating in a sidebar. After: Software Engineer — Example Systems | Mar 2023 – Nov 2025, kept beside the matching entry.",
+        ],
+      },
+      {
+        heading: "Five-point resume-date checklist",
+        bullets: [
+          "Consistency: use one month/year style for comparable entries and four-digit years throughout.",
+          "Truthfulness: verify dates, keep genuine gaps and overlaps, and label internships, projects and expected graduation accurately.",
+          "Current status: use Present only for genuinely ongoing work; give completed roles an end date.",
+          "Reading order: keep dates beside their entries. Copy text from the exported file into a plain-text editor and check that titles, employers and dates stay together; this is a basic extraction check, not proof of every ATS parser's behaviour.",
+          "Submission: follow the employer's PDF or DOCX requirements and check that the submitted file retains readable, selectable text.",
+        ],
+      },
+      {
+        heading: "FAQ: can I use only years on my resume?",
+        paragraphs: [
+          "A graduation year alone can be appropriate. Month/year ranges usually give clearer employment timing when you know the months. If you can support only years, keep them truthful and recognise the reduced detail; never guess months or hide gaps by changing dates.",
+        ],
+      },
+      {
+        heading: "FAQ: when should I write Present?",
+        paragraphs: [
+          "Use Present only while a role or activity is genuinely ongoing. Update it to the actual end month and year when it finishes. For a degree you have not completed, explicitly label the expected graduation date rather than implying it has been awarded.",
+        ],
+      },
+      {
+        heading: "FAQ: are month names better than numeric dates?",
+        paragraphs: [
+          "Mar 2023 and 03/2023 are both understandable month/year styles. Short month names make the intended month explicit; consistency and accurate dates matter more than claiming one format works with every ATS. Follow any date instructions in the application form.",
+        ],
+      },
+      {
+        heading: "FAQ: should I submit PDF or DOCX?",
+        paragraphs: [
+          "Use the format requested by the employer. If both are accepted, choose an export whose text and reading order you have checked. A selectable-text PDF is different from a scan; DOCX is not a guarantee of correct parsing either.",
+        ],
+      },
+      {
+        heading: "FAQ: will fixing dates guarantee a better ATS score or an interview?",
+        paragraphs: [
+          "No. Clear dates improve readability but do not establish your qualifications or guarantee an employer's screening result. Try the free checker with your real resume and a target job description, then review its suggestions against your own evidence. Its score is guidance, not an interview guarantee.",
+        ],
+      },
+      {
         heading: "Short example of an ATS-friendly experience entry",
         paragraphs: [
-          "Here is how one role looks when the title, employer, location and dates are plain text in a single column:",
+          "Fictional demonstration: here is how one role looks when the title, employer, location and dates are plain text in a single column. Every date and result below is invented for illustration, not a claim about a real candidate:",
         ],
         bullets: [
           "Software Engineer — Acme Technologies, Bengaluru | Mar 2023 – Present",
