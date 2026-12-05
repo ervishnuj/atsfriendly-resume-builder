@@ -24,9 +24,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "ats-resume-format",
     title: "Draft — ATS Resume Format: Examples and Formatting Checklist",
-    metaTitle: "ATS Resume Format: Examples & Checklist | TheResumeRocket",
+    metaTitle: "ATS Resume Format: Layout, Dates & Checklist | TheResumeRocket",
     description:
-      "Format an ATS-friendly resume with single-column layouts, clear headings and date examples. Use the checklist, then try our free ATS checker—no sign-up needed.",
+      "Learn how to format a resume for ATS: single-column layout, clear headings and consistent dates. Follow the checklist, then try our free checker—no sign-up needed.",
     readingMinutes: 10,
     updated: "December 2026 (draft)",
     draft: true,
