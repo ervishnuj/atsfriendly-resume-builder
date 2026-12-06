@@ -1,5 +1,9 @@
 # Project Roadmap
 
+## Website search wording — 6 December
+- [x] Refined search titles/descriptions on ten public pages, replacing filter-beating and outcome implications while keeping article bodies, draft notices and application rules unchanged.
+- [x] Verified rendered metadata, unique titles, draft notices, career-gap sitemap exclusion and metadata on all sitemap content pages; preview build passed. Publication requires the owner's approval.
+
 ## Selected security fixes (1 December)
 - [x] Prevented administrator self-linking, self-priced partner purchases and self-approved partner credits at the account, policy and verification boundaries; rollback-only database checks passed.
 - [x] Prevented direct administrator self-granted subscriptions; rollback-only insert denial verified.

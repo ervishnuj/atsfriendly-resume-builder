@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PublicPage, PolicySection, Bullets } from "@/components/landing/PublicPage";
 
-const TITLE = "About TheResumeRocket | AI Resume & ATS Optimization";
+const TITLE = "About TheResumeRocket | ATS Checker & AI Resume Builder";
 const DESCRIPTION =
   "TheResumeRocket helps job seekers compare a resume against one job description, understand the match, find gaps and build a tailored, ATS-friendly resume.";
 const PAGE_URL = "https://theresumerocket.com/about";

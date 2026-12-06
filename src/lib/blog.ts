@@ -22,9 +22,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "why-ats-rejects-resumes",
     title: "Why an ATS Rejects a Good Resume (and How to Tell if Yours Is at Risk)",
-    metaTitle: "Why ATS Rejects Your Resume: 4 Fixable Reasons + Free Check",
+    metaTitle: "ATS Resume Problems: 4 Checks Before Applying | TheResumeRocket",
     description:
-      "Rejected by an ATS despite being qualified? Learn the 4 common reasons (unreadable PDFs, odd headings, dates, missing keywords), a 5-minute self-test and a free ATS checker.",
+      "Check resume readability, headings, dates and job-specific keywords. Use a practical self-check without assuming an ATS caused your rejection.",
     category: "ATS basics",
     readingMinutes: 6,
     published: "5 September 2026",
@@ -88,9 +88,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "tailor-resume-in-20-minutes",
     title: "How to Tailor a Resume to a Job Description in 20 Minutes",
-    metaTitle: "Tailor Your Resume to a Job Description in 20 Minutes | Resume Rocket",
+    metaTitle: "Tailor a Resume to a Job Description | TheResumeRocket",
     description:
-      "A timed, repeatable workflow for adapting one base resume to each application: what to change, what to leave alone, and where the score actually moves.",
+      "Tailor your resume summary, skills and experience to a job description with a timed checklist. Keep your work history accurate and add only supported keywords.",
     category: "Tactics",
     readingMinutes: 7,
     published: "5 September 2026",
@@ -148,9 +148,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "resume-bullet-points-that-score",
     title: "Writing Resume Bullet Points That Score With Software and Humans",
-    metaTitle: "How to Write Resume Bullet Points That Score | Resume Rocket",
+    metaTitle: "Resume Bullet Points: Examples & Writing Tips | TheResumeRocket",
     description:
-      "A formula for bullets that carry keywords for the parser and evidence for the recruiter, with before-and-after rewrites across several roles.",
+      "Write resume bullet points using clear actions, relevant skills and verified outcomes. See fictional before-and-after examples for support, finance and engineering.",
     category: "Writing",
     readingMinutes: 6,
     published: "5 September 2026",
@@ -207,9 +207,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "ats-myths",
     title: "Seven ATS Myths That Are Costing You Interviews",
-    metaTitle: "7 ATS Myths, Debunked | Resume Rocket Blog",
+    metaTitle: "ATS Resume Myths: PDFs, Page Length & Keywords | TheResumeRocket",
     description:
-      "White-text keywords, the one-page rule, PDFs being unreadable — the ATS advice that circulates online, checked against how these systems actually behave.",
+      "Review common ATS resume myths about PDFs, page length, hidden keywords and automatic rejection. Follow employer instructions and keep your claims truthful.",
     category: "ATS basics",
     readingMinutes: 5,
     published: "5 September 2026",
@@ -269,9 +269,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "career-change-resume",
     title: "The Career-Change Resume: Getting Past a Filter Built for Linear Careers",
-    metaTitle: "Career Change Resume: Beat the ATS Filter | Resume Rocket",
+    metaTitle: "Career Change Resume: Structure & Skills | TheResumeRocket",
     description:
-      "How to structure a resume when your job titles do not match the role you want, including transferable-skill framing that still parses cleanly.",
+      "Structure a career change resume with transferable skills, accurate job titles and relevant projects. Show evidence for your target role without hiding your history.",
     category: "Situations",
     readingMinutes: 7,
     published: "5 September 2026",

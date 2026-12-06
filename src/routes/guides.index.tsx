@@ -9,9 +9,9 @@ import { GUIDES } from "@/lib/guides";
 import { supabase } from "@/integrations/supabase/client";
 import { BookOpen, Clock } from "lucide-react";
 
-const TITLE = "Resume & ATS Guides — Formatting, Keywords, Fixes | Resume Rocket";
+const TITLE = "ATS Resume Guides: Format, Keywords & Tips | TheResumeRocket";
 const DESCRIPTION =
-  "Free, practical guides on ATS resume formatting, keyword matching from job descriptions, and the resume mistakes that cost interviews.";
+  "Explore free guides to ATS resume format, consistent dates, job-description keywords and common resume mistakes, with practical examples and checklists.";
 const PAGE_URL = "https://theresumerocket.com/guides";
 
 export const Route = createFileRoute("/guides/")({

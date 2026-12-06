@@ -20,7 +20,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 const TITLE = "Free ATS Resume Checker Online | TheResumeRocket";
 const DESCRIPTION =
-  "Upload a PDF or DOCX resume, or paste text, for a free job-description match score and evidence-aware keyword guidance. Processed locally without sign-up.";
+  "Use our free ATS resume checker with a PDF, DOCX or pasted resume. Compare job-description keywords and readiness estimates in your browser—no sign-up needed.";
 const PAGE_URL = "https://theresumerocket.com/ats-checker";
 
 export const Route = createFileRoute("/ats-checker")({

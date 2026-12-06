@@ -9,9 +9,9 @@ import { BLOG_POSTS } from "@/lib/blog";
 import { supabase } from "@/integrations/supabase/client";
 import { Clock, Newspaper } from "lucide-react";
 
-const TITLE = "Resume Rocket Blog — ATS Resume Tips That Work";
+const TITLE = "ATS Resume Tips & Job Application Advice | TheResumeRocket";
 const DESCRIPTION =
-  "Practical articles on beating applicant tracking systems: why resumes get rejected, tailoring to a job description, writing bullets that score, and career-change resumes.";
+  "Read practical ATS resume tips on job-description matching, resume bullet points, career changes and common myths. Improve clarity without inventing experience.";
 const PAGE_URL = "https://theresumerocket.com/blog";
 
 export const Route = createFileRoute("/blog/")({
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/blog/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Blog",
-          name: "Resume Rocket Blog",
+          name: "TheResumeRocket Blog",
           url: PAGE_URL,
           description: DESCRIPTION,
           blogPost: BLOG_POSTS.map((p) => ({

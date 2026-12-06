@@ -10,9 +10,9 @@ import { LandingFooter } from "@/components/landing/LandingFooter";
 import { listPlans } from "@/lib/billing.functions";
 import { supabase } from "@/integrations/supabase/client";
 
-const TITLE = "Pricing | AI Resume Builder";
+const TITLE = "AI Resume Builder Pricing & UPI Plans | TheResumeRocket";
 const DESCRIPTION =
-  "Simple pricing for ATS-friendly resumes: ₹39 for a single resume, ₹149 for a 7-Day Job Pass or ₹399 for a 30-Day Pro Pass. Check ATS alignment, tailor your resume to the job description and download PDF or DOCX. Pay securely over UPI.";
+  "Compare TheResumeRocket's AI resume plans: ₹39 Single Resume, ₹149 7-Day Job Pass and ₹399 30-Day Pro Pass. One-time UPI payments, no auto-renewal.";
 const PAGE_URL = "https://theresumerocket.com/pricing";
 
 const PLAN_MARKUP = [
@@ -54,7 +54,7 @@ export const Route = createFileRoute("/pricing")({
             "@type": "Product",
             name: plan.name,
             description: plan.description,
-            brand: { "@type": "Brand", name: "Resume Rocket" },
+            brand: { "@type": "Brand", name: "TheResumeRocket" },
             offers: {
               "@type": "Offer",
               price: plan.price,
