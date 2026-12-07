@@ -36,6 +36,7 @@ export function AdminNav() {
   const links = [
     { to: "/admin/monitoring", label: "Monitoring" },
     { to: "/admin/support", label: "Support" },
+    { to: "/admin/communities", label: "Communities" },
     { to: "/admin/payments", label: "Payments" },
     { to: "/admin/partners", label: "Partners" },
   ] as const;

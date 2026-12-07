@@ -1,5 +1,10 @@
 # Project Roadmap
 
+## Community sharing tracker — 7 December
+- [ ] Add private community records, permission states and unique tagged share links.
+- [ ] Add manually recorded visit totals with reporting dates and feedback summaries.
+- [ ] Verify saving, privacy, share permissions and link attribution; leave unpublished.
+
 ## Website search wording — 6 December
 - [x] Refined search titles/descriptions on ten public pages, replacing filter-beating and outcome implications while keeping article bodies, draft notices and application rules unchanged.
 - [x] Verified rendered metadata, unique titles, draft notices, career-gap sitemap exclusion and metadata on all sitemap content pages; preview build passed. Publication requires the owner's approval.

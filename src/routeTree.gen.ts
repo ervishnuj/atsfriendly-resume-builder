@@ -38,6 +38,7 @@ import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
+import { Route as AuthenticatedAdminCommunitiesRouteImport } from './routes/_authenticated/admin/communities'
 import { Route as AuthenticatedAdminMonitoringRouteImport } from './routes/_authenticated/admin/monitoring'
 import { Route as AuthenticatedAdminPartnerBillingRouteImport } from './routes/_authenticated/admin/partner-billing'
 import { Route as AuthenticatedAdminPartnerPackagesRouteImport } from './routes/_authenticated/admin/partner-packages'
@@ -197,6 +198,12 @@ const GuidesSlugRoute = GuidesSlugRouteImport.update({
   path: '/guides/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminCommunitiesRoute =
+  AuthenticatedAdminCommunitiesRouteImport.update({
+    id: '/admin/communities',
+    path: '/admin/communities',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminMonitoringRoute =
   AuthenticatedAdminMonitoringRouteImport.update({
     id: '/admin/monitoring',
@@ -305,6 +312,7 @@ export interface FileRoutesByFullPath {
   '/guides/$slug': typeof GuidesSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/guides/': typeof GuidesIndexRoute
+  '/admin/communities': typeof AuthenticatedAdminCommunitiesRoute
   '/admin/monitoring': typeof AuthenticatedAdminMonitoringRoute
   '/admin/partner-billing': typeof AuthenticatedAdminPartnerBillingRoute
   '/admin/partner-packages': typeof AuthenticatedAdminPartnerPackagesRoute
@@ -348,6 +356,7 @@ export interface FileRoutesByTo {
   '/guides/$slug': typeof GuidesSlugRoute
   '/blog': typeof BlogIndexRoute
   '/guides': typeof GuidesIndexRoute
+  '/admin/communities': typeof AuthenticatedAdminCommunitiesRoute
   '/admin/monitoring': typeof AuthenticatedAdminMonitoringRoute
   '/admin/partner-billing': typeof AuthenticatedAdminPartnerBillingRoute
   '/admin/partner-packages': typeof AuthenticatedAdminPartnerPackagesRoute
@@ -393,6 +402,7 @@ export interface FileRoutesById {
   '/guides/$slug': typeof GuidesSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/guides/': typeof GuidesIndexRoute
+  '/_authenticated/admin/communities': typeof AuthenticatedAdminCommunitiesRoute
   '/_authenticated/admin/monitoring': typeof AuthenticatedAdminMonitoringRoute
   '/_authenticated/admin/partner-billing': typeof AuthenticatedAdminPartnerBillingRoute
   '/_authenticated/admin/partner-packages': typeof AuthenticatedAdminPartnerPackagesRoute
@@ -438,6 +448,7 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/blog/'
     | '/guides/'
+    | '/admin/communities'
     | '/admin/monitoring'
     | '/admin/partner-billing'
     | '/admin/partner-packages'
@@ -481,6 +492,7 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/blog'
     | '/guides'
+    | '/admin/communities'
     | '/admin/monitoring'
     | '/admin/partner-billing'
     | '/admin/partner-packages'
@@ -525,6 +537,7 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/blog/'
     | '/guides/'
+    | '/_authenticated/admin/communities'
     | '/_authenticated/admin/monitoring'
     | '/_authenticated/admin/partner-billing'
     | '/_authenticated/admin/partner-packages'
@@ -773,6 +786,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/communities': {
+      id: '/_authenticated/admin/communities'
+      path: '/admin/communities'
+      fullPath: '/admin/communities'
+      preLoaderRoute: typeof AuthenticatedAdminCommunitiesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/monitoring': {
       id: '/_authenticated/admin/monitoring'
       path: '/admin/monitoring'
@@ -872,6 +892,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedSubscriptionRoute: typeof AuthenticatedSubscriptionRoute
   AuthenticatedTrackerRoute: typeof AuthenticatedTrackerRoute
+  AuthenticatedAdminCommunitiesRoute: typeof AuthenticatedAdminCommunitiesRoute
   AuthenticatedAdminMonitoringRoute: typeof AuthenticatedAdminMonitoringRoute
   AuthenticatedAdminPartnerBillingRoute: typeof AuthenticatedAdminPartnerBillingRoute
   AuthenticatedAdminPartnerPackagesRoute: typeof AuthenticatedAdminPartnerPackagesRoute
@@ -892,6 +913,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedSubscriptionRoute: AuthenticatedSubscriptionRoute,
   AuthenticatedTrackerRoute: AuthenticatedTrackerRoute,
+  AuthenticatedAdminCommunitiesRoute: AuthenticatedAdminCommunitiesRoute,
   AuthenticatedAdminMonitoringRoute: AuthenticatedAdminMonitoringRoute,
   AuthenticatedAdminPartnerBillingRoute: AuthenticatedAdminPartnerBillingRoute,
   AuthenticatedAdminPartnerPackagesRoute:
