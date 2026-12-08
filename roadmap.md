@@ -1,9 +1,10 @@
 # Project Roadmap
 
 ## Community sharing tracker — 7 December
-- [ ] Add private community records, permission states and unique tagged share links.
-- [ ] Add manually recorded visit totals with reporting dates and feedback summaries.
-- [ ] Verify saving, privacy, share permissions and link attribution; leave unpublished.
+- [x] Added administrator-owner-scoped community records, permission states and unique tagged share links.
+- [x] Added manually recorded visit totals with reporting dates, feedback summaries and CSV export.
+- [x] Verified administrator access to the empty tracker, rendered controls, link attribution, permission gating and reporting validation; four tests passed and preview build is clean. Left unpublished.
+- [ ] Save/edit/delete browser verification awaits permission to create and remove one fictional record in the administrator account.
 
 ## Website search wording — 6 December
 - [x] Refined search titles/descriptions on ten public pages, replacing filter-beating and outcome implications while keeping article bodies, draft notices and application rules unchanged.
