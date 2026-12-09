@@ -5,7 +5,7 @@
 - [x] Added manually recorded visit totals with reporting dates, feedback summaries and CSV export.
 - [x] Verified administrator access to the empty tracker, rendered controls, link attribution, permission gating and reporting validation; four tests passed and preview build is clean.
 - [x] Published 9 December; the live administrator Communities page was opened signed in and loaded with its controls.
-- [ ] Save/edit/delete browser verification awaits permission to create and remove one fictional record in the administrator account.
+- [x] Owner declined a fictional test record and will enter the first community personally; save/edit/delete remains unexercised in the browser.
 
 ## Website search wording — 6 December
 - [x] Refined search titles/descriptions on ten public pages, replacing filter-beating and outcome implications while keeping article bodies, draft notices and application rules unchanged.
