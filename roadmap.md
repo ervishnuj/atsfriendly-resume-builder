@@ -3,7 +3,8 @@
 ## Community sharing tracker — 7 December
 - [x] Added administrator-owner-scoped community records, permission states and unique tagged share links.
 - [x] Added manually recorded visit totals with reporting dates, feedback summaries and CSV export.
-- [x] Verified administrator access to the empty tracker, rendered controls, link attribution, permission gating and reporting validation; four tests passed and preview build is clean. Left unpublished.
+- [x] Verified administrator access to the empty tracker, rendered controls, link attribution, permission gating and reporting validation; four tests passed and preview build is clean.
+- [x] Published 9 December; the live administrator Communities page was opened signed in and loaded with its controls.
 - [ ] Save/edit/delete browser verification awaits permission to create and remove one fictional record in the administrator account.
 
 ## Website search wording — 6 December
