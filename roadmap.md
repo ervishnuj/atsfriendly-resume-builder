@@ -60,3 +60,10 @@
 - [x] Stage 8: Admin reports (realized vs pending revenue, credits sold/consumed, margins, commissions)
 - [x] Tests: 8 vitest math tests, SQL acceptance tests (30/31 limit, idempotency, release, isolation, suspend, purchase), Playwright admin+partner flows
 - [ ] Remaining verification: successful live AI generation intentionally untested to avoid paid AI; partner verify-invoice UI and earlier non-admin security checks need a user-selected second account. Date-range filters are outside the current request.
+
+## Community tracker publish — 10 December
+
+- [x] Basic security scan re-run: no issues found (deep code analysis not run).
+- [x] Publishing requested for https://theresumerocket.com; homepage, /ats-checker and /admin/communities each served 200.
+- [x] Tracker page confirmed signed in with its controls (Add community visible, no records yet); owner will enter the first community personally.
+- [ ] Deep security scan still advisable before broad sharing.
