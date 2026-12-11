@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const state = vi.hoisted(() => ({
   rows: {} as Record<string, Array<Record<string, any>>>,
   reads: [] as Array<{ table: string; filters: Array<[string, unknown]> }>,
+  mutations: [] as Array<{ table: string; operation: string; values: unknown; filters: Array<[string, unknown]> }>,
   userReads: [] as string[],
   rpc: vi.fn(),
   requireAdmin: vi.fn(),
@@ -37,12 +38,19 @@ vi.mock("@/integrations/supabase/client.server", () => ({
       const read = { table, filters };
       state.reads.push(read);
       const result = () => ({ data: (state.rows[table] ?? []).filter(row => filters.every(([key, value]) => row[key] === value)), error: null });
+      const mutation = (operation: string, values: unknown = null) => {
+        state.mutations.push({ table, operation, values, filters });
+        return query;
+      };
       const query = {
         select: () => query,
         eq: (key: string, value: unknown) => { filters.push([key, value]); return query; },
         is: (key: string, value: unknown) => { filters.push([key, value]); return query; },
         order: () => query,
         limit: () => query,
+        update: (values: unknown) => mutation("update", values),
+        upsert: (values: unknown) => mutation("upsert", values),
+        delete: () => mutation("delete"),
         maybeSingle: async () => ({ data: result().data[0] ?? null, error: null }),
         then: (resolve: (result: unknown) => unknown) => Promise.resolve(result()).then(resolve),
       };
@@ -51,7 +59,7 @@ vi.mock("@/integrations/supabase/client.server", () => ({
   },
 }));
 import { adminUpdatePayment, getUpiConfig } from "./billing.functions";
-import { getMyPartnerDashboard, getMyPartnerInvoices, getMyPartnerPackages, getPartnerInvoice } from "./partners.functions";
+import { adminSetNegotiatedPrice, adminUpdatePartner, getMyPartnerDashboard, getMyPartnerInvoices, getMyPartnerPackages, getPartnerInvoice } from "./partners.functions";
 import { getPartnerForUser } from "./partners.server";
 
 const userClient = {
@@ -78,6 +86,7 @@ function callAdminPayment(userId: string, paymentId: string) {
 
 beforeEach(() => {
   state.reads = [];
+  state.mutations = [];
   state.userReads = [];
   state.rpc.mockReset();
   state.requireAdmin.mockReset();
@@ -186,6 +195,45 @@ describe("administrator partner spending boundaries", () => {
     state.rows.partner_packages = [{ id: "package", name: "Free", credits: 100000, price_inr: 0, active: true }];
     await expect(call(getMyPartnerPackages, "user-A")).rejects.toBeInstanceOf(Response);
     expect(state.reads.some(r => r.table === "partner_packages")).toBe(false);
+  });
+});
+
+describe("administrator partner mutation boundaries", () => {
+  beforeEach(() => {
+    state.requireAdmin.mockResolvedValue({ isAdmin: true, email: "admin@example.com" });
+  });
+
+  function mutate(fn: unknown, data: Record<string, unknown>, userId = "user-A") {
+    return (fn as unknown as (input: {
+      context: { userId: string; claims: { email: null }; supabase: typeof userClient };
+      data: Record<string, unknown>;
+    }) => Promise<any>)({ context: { userId, claims: { email: null }, supabase: userClient }, data });
+  }
+
+  it("an administrator cannot change their own partner settings", async () => {
+    await expect(mutate(adminUpdatePartner, { id: "A", status: "suspended" })).rejects.toThrow(
+      "Administrators cannot change their own partner account or pricing.",
+    );
+    expect(state.mutations).toEqual([]);
+  });
+
+  it("an administrator can change another partner's settings", async () => {
+    await expect(mutate(adminUpdatePartner, { id: "B", status: "suspended" })).resolves.toEqual({ ok: true });
+    expect(state.mutations).toContainEqual(expect.objectContaining({ table: "partners", operation: "update" }));
+  });
+
+  it("an administrator cannot set or remove their own negotiated package price", async () => {
+    for (const priceInr of [0, null]) {
+      await expect(mutate(adminSetNegotiatedPrice, { partnerId: "A", packageId: "package", priceInr })).rejects.toThrow(
+        "Administrators cannot change their own partner account or pricing.",
+      );
+    }
+    expect(state.mutations).toEqual([]);
+  });
+
+  it("an administrator can set another partner's negotiated package price", async () => {
+    await expect(mutate(adminSetNegotiatedPrice, { partnerId: "B", packageId: "package", priceInr: 700 })).resolves.toEqual({ ok: true });
+    expect(state.mutations).toContainEqual(expect.objectContaining({ table: "partner_package_prices", operation: "upsert" }));
   });
 });
 

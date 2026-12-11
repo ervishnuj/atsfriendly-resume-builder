@@ -1,19 +1,14 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
-export const ADMIN_EMAIL = "ervishnuj@gmail.com";
-
 export type AdminCheck = { isAdmin: boolean; email: string | null };
 
-/** Server-side admin authorization. Never trust the client for this. */
+/** Server-side admin authorization. Never trust the client or an email allowlist for this. */
 export async function checkAdmin(userId: string): Promise<AdminCheck> {
-  const { data } = await supabaseAdmin.auth.admin.getUserById(userId);
+  const [{ data }, { data: roles }] = await Promise.all([
+    supabaseAdmin.auth.admin.getUserById(userId),
+    supabaseAdmin.from("user_roles").select("role").eq("user_id", userId).eq("role", "admin"),
+  ]);
   const email = data.user?.email?.toLowerCase() ?? null;
-  if (email === ADMIN_EMAIL) return { isAdmin: true, email };
-  const { data: roles } = await supabaseAdmin
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", userId)
-    .eq("role", "admin");
   return { isAdmin: (roles?.length ?? 0) > 0, email };
 }
 

@@ -115,6 +115,20 @@ export const adminCreatePartner = createServerFn({ method: "POST" })
     throw new Error("Could not allocate a unique partner code. Please retry.");
   });
 
+async function assertNotOwnPartner(adminUserId: string, partnerId: string) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data: partner, error } = await supabaseAdmin
+    .from("partners")
+    .select("user_id")
+    .eq("id", partnerId)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!partner) throw new Error("Partner not found.");
+  if (partner.user_id === adminUserId) {
+    throw new Error("Administrators cannot change their own partner account or pricing.");
+  }
+}
+
 export const adminUpdatePartner = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(
@@ -127,6 +141,7 @@ export const adminUpdatePartner = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { requireAdmin } = await import("./billing.server");
     await requireAdmin(context.userId);
+    await assertNotOwnPartner(context.userId, data.id);
     await assertNotOwnEmail(context.userId, data.email);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -219,6 +234,7 @@ export const adminSetNegotiatedPrice = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { requireAdmin } = await import("./billing.server");
     await requireAdmin(context.userId);
+    await assertNotOwnPartner(context.userId, data.partnerId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     if (data.priceInr === null) {
       const { error } = await supabaseAdmin

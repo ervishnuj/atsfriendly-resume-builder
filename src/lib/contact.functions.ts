@@ -28,7 +28,7 @@ export const submitContactMessage = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const request = getRequest();
     const { enforceContactRateLimit } = await import("./contact-security.server");
-    await enforceContactRateLimit(request, data.email);
+    await enforceContactRateLimit(request);
     const { getOptionalVerifiedUserId } = await import("./optional-auth.server");
     const userId = await getOptionalVerifiedUserId(request);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

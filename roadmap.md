@@ -1,5 +1,11 @@
 # Project Roadmap
 
+## Selected security fixes — 11 December
+- [x] Administrator authorization now requires a current admin role; the designated email alone no longer grants access after role removal.
+- [x] Administrators cannot update their own partner settings or set/remove their own negotiated package prices; other partners remain manageable.
+- [x] Contact-form quotas now use a scoped visitor-network key, so changing the submitted email cannot create a fresh allowance.
+- [x] Added regression coverage for all four rules; 148 tests passed and the preview build is clean. No other findings were changed.
+
 ## Community sharing tracker — 7 December
 - [x] Added administrator-owner-scoped community records, permission states and unique tagged share links.
 - [x] Added manually recorded visit totals with reporting dates, feedback summaries and CSV export.
