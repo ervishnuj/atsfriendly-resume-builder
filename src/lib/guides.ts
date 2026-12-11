@@ -173,7 +173,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Check your format before you apply",
         paragraphs: [
-          "Upload your PDF or DOCX, or paste the text, into the free checker with a target job description. It runs in your browser with no sign-up and shows whether your sections, dates and keywords are readable. It is an estimate, not an employer's screening decision.",
+          "Upload your PDF or DOCX, or paste the text, into the free checker with a target job description. It runs in your browser with no sign-up and provides text-based readiness and job-match estimates, with section and keyword feedback. Review dates and the exported file's reading order yourself. It is an estimate, not an employer's screening decision.",
         ],
       },
       {
@@ -181,7 +181,7 @@ export const GUIDES: Guide[] = [
         bullets: [
           "Stick to Arial, Calibri, Helvetica, Georgia or Times New Roman at 10–12pt.",
           "Use standard round bullets. Wingdings, emoji and custom glyphs can parse as junk characters.",
-          "Export PDF from a text-based document. A scanned or image-based PDF contains no text at all.",
+          "Export PDF from a text-based document. An image-only PDF without a searchable text layer cannot provide extractable resume text. Some scanned PDFs include an OCR text layer; check its accuracy and reading order.",
           "If a portal explicitly asks for .docx, send .docx — do not out-think the instructions.",
         ],
       },
