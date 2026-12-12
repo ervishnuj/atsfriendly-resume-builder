@@ -1,5 +1,8 @@
 # Project Roadmap
 
+## All-page UI simplification — 12 December
+- [ ] Confirm whether the scope includes signed-in, partner and admin pages; then shorten repeated UI and connect relevant content while preserving essential legal, pricing and security details.
+
 ## Selected security fixes — 11 December
 - [x] Administrator authorization now requires a current admin role; the designated email alone no longer grants access after role removal.
 - [x] Administrators cannot update their own partner settings or set/remove their own negotiated package prices; other partners remain manageable.
